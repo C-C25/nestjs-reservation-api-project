@@ -4,12 +4,6 @@
 
 해당 프로젝트 컨셉은 예약제 헬스장 컨셉입니다.
 
-## 배포
-
-- 배포 주소: http://43.200.251.28:3000
-- API 문서 (Swagger): http://43.200.251.28:3000/api
-- AWS EC2(Ubuntu) + Docker(PostgreSQL, Redis) + PM2로 배포
-
 ## 프로젝트 핵심 기능
 
 1. 시간 슬릇 조회 및 예약
@@ -153,6 +147,13 @@ Prometheus + Grafana를 활용해 운영 환경 모니터링 환경을 구성했
 - 버그 후 대처: 로그를 찍었을 때 에러 없이 정상적으로 출력되긴 했습니다. Redis 컨테이너를 강제로 종료해도 서버에서 에러가 발생하지 않음을 확인했습니다. 이를 통해 NestJS가 Redis에 실제로 연결되지 않고 메모리에 저장하고 있다는 것을 확인했습니다. 디버거 확인 cacheManager 내부에 \_store를 확인한 결과 Redis가 아닌 store로 사용하고 있었습니다.
 - 원인: cache-manager V7은 내부 구조가 변경되어 기존 cache-manager-redis-store V3가 호환되지 않는다고 판단 했습니다. 패키지가 서로 다른 방식으로 동작해 Redis 연결 설정을 무시되고 있었습니다.
 - 해결: CacheModule 관련 패키지를 모두 제거하고 ioredis를 직접 연결하는 방식으로 교체했습니다. RedisModule을 별도로 만들어 @Global() 로 선언하고 REDIS_CLIENT를 필요한 서비스에 주입하는 구조로 개선 했습니다.
+
+### Swagger /api, /api-json 공개 문제
+
+- 문제: Swagger 을 배우기 위한 과정에서 예약 라우트에 걸어 놨는데 그대로 배포 서버에 올려버린 문제
+- 문제가 되는 요소: 공격자에게 내부 path, status, 요청 Body 등 공격자에게 적날하게 공게가 되는 요소
+- 확인 된 지점: 면접을 통해 Swagger 의 큰 문제가 있음을 인지
+- SWAGGER_ENABLED=true 일 때만 Swagger 활성화로 변경 (반경 변수 누락 시 기본 비활성화)
 
 ## 실행 방법
 
