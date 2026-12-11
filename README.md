@@ -153,7 +153,7 @@ Prometheus + Grafana를 활용해 운영 환경 모니터링 환경을 구성했
 - 문제: Swagger 을 배우기 위한 과정에서 예약 라우트에 걸어 놨는데 그대로 배포 서버에 올려버린 문제
 - 문제가 되는 요소: 공격자에게 내부 path, status, 요청 Body 등 공격자에게 적날하게 공게가 되는 요소
 - 확인 된 지점: 면접을 통해 Swagger 의 큰 문제가 있음을 인지
-- SWAGGER_ENABLED=true 일 때만 Swagger 활성화로 변경 (반경 변수 누락 시 기본 비활성화)
+- SWAGGER_ENABLED=true 일 때만 Swagger 활성화로 변경 (환경 변수 누락 시 기본 비활성화)
 
 ## 실행 방법
 
