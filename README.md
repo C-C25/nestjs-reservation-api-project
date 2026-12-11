@@ -150,10 +150,11 @@ Prometheus + Grafana를 활용해 운영 환경 모니터링 환경을 구성했
 
 ### Swagger /api, /api-json 공개 문제
 
-- 문제: Swagger 을 배우기 위한 과정에서 예약 라우트에 걸어 놨는데 그대로 배포 서버에 올려버린 문제
-- 문제가 되는 요소: 공격자에게 내부 path, status, 요청 Body 등 공격자에게 적날하게 공게가 되는 요소
-- 확인 된 지점: 면접을 통해 Swagger 의 큰 문제가 있음을 인지
-- SWAGGER_ENABLED=true 일 때만 Swagger 활성화로 변경 (반경 변수 누락 시 기본 비활성화)
+- 문제: 배포 서버에서 Swagger 문서가 인증 없이 공개되어, 전체 엔드포인트. 요청 Body구조. 인증 방식이 외부에 노출됨
+- 원인: 운영/개발 환경 구분 없이 Swagger를 항상 활성화 상태로 배포
+- 발견: 면접 피드백을 통해 노출 위험을 인지
+- 해결: SWAGGER_ENABLED=true 일 때만 Swagger 활성화로 변경 (반경 변수 누락 시 기본 비활성화)
+- 관련 [Issue #2](https://github.com/C-C25/nestjs-reservation-api-project/issues/2)
 
 ## 실행 방법
 
